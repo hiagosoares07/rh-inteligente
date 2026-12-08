@@ -1,0 +1,83 @@
+.fade-in {
+    animation: fadeIn 0.25s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.bg-grid-pattern {
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+body.dark-mode {
+    background-color: #0f172a;
+    background-image:
+        radial-gradient(#334155 1px, transparent 1px),
+        linear-gradient(135deg, #0f172a, #1e1b4b 55%, #0f172a);
+    color: #e2e8f0;
+}
+
+.dark-mode [class~="bg-white/95"],
+.dark-mode [class~="bg-white"] {
+    background-color: #1e293b;
+}
+
+.dark-mode [class~="bg-slate-50/70"],
+.dark-mode [class~="bg-slate-50"] {
+    background-color: #334155;
+}
+
+.dark-mode [class~="bg-brand-50"] {
+    background-color: #312e81;
+}
+
+.dark-mode [class~="text-slate-900"],
+.dark-mode [class~="text-slate-800"] {
+    color: #f1f5f9;
+}
+
+.dark-mode [class~="text-slate-700"],
+.dark-mode [class~="text-slate-600"] {
+    color: #cbd5e1;
+}
+
+.dark-mode [class~="text-slate-500"],
+.dark-mode [class~="text-slate-400"] {
+    color: #94a3b8;
+}
+
+.dark-mode [class~="border-slate-200/80"],
+.dark-mode [class~="border-slate-200"],
+.dark-mode [class~="border-slate-100"],
+.dark-mode [class~="border-slate-300"] {
+    border-color: #475569;
+}
+
+.dark-mode input {
+    color: #f1f5f9;
+}
+
+.dark-mode input::placeholder {
+    color: #94a3b8;
+}
+
+.dark-mode input:focus {
+    background-color: #1e293b;
+}
+
+.dark-mode [class~="hover:bg-slate-50"]:hover {
+    background-color: #334155;
+}
+
+.dark-mode [class~="hover:bg-white"]:hover {
+    background-color: #334155;
+}
+
+.dark-mode [class~="text-slate-700"][class~="hover:text-brand-600"]:hover,
+.dark-mode [class~="hover:text-slate-600"]:hover {
+    color: #a5b4fc;
+}
+

@@ -25,23 +25,23 @@ Os comandos abaixo devem ser executados a partir da raiz do repositório (a past
 
    ```powershell
    git clone https://github.com/hiagosoares07/rh-inteligente.git
-   cd rh-smart
+   cd rh-inteligente
    ```
 
    Se o projeto já estiver clonado, apenas abra o PowerShell na raiz do repositório.
 
-2. Crie e ative um ambiente virtual:
+2. Crie o ambiente virtual se necessário e ative-o:
 
    ```powershell
-   py -3 -m venv .venv
-   .\.venv\Scripts\Activate.ps1
+   if (-not (Test-Path .\venv\Scripts\python.exe)) { py -3 -m venv venv }
+   .\venv\Scripts\Activate.ps1
    ```
 
    Caso o PowerShell bloqueie a ativação do ambiente, permita scripts apenas na sessão atual e tente novamente:
 
    ```powershell
    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-   .\.venv\Scripts\Activate.ps1
+   .\venv\Scripts\Activate.ps1
    ```
 
 3. Instale as dependências:
@@ -54,7 +54,7 @@ Os comandos abaixo devem ser executados a partir da raiz do repositório (a past
 4. Crie o arquivo `.env` local a partir do exemplo:
 
    ```powershell
-   Copy-Item .env_example .env
+   Copy-Item .env.example .env
    ```
 
    Gere uma chave secreta:
@@ -88,16 +88,16 @@ A navbar e a sidebar das duas visões reutilizam os templates em `altius/templat
 
    ```bash
    git clone https://github.com/hiagosoares07/rh-inteligente.git
-   cd  rh-smart
+   cd rh-inteligente
    ```
 
    Se o projeto já estiver clonado, apenas abra um terminal na raiz do repositório.
 
-2. Crie e ative um ambiente virtual:
+2. Crie o ambiente virtual se necessário e ative-o:
 
    ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
+   [ -d venv ] || python3 -m venv venv
+   source venv/bin/activate
    ```
 
 3. Instale as dependências:
@@ -110,7 +110,7 @@ A navbar e a sidebar das duas visões reutilizam os templates em `altius/templat
 4. Crie o arquivo `.env` local a partir do exemplo:
 
    ```bash
-   cp .env_example .env
+   cp .env.example .env
    ```
 
    Gere uma chave secreta:
