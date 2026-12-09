@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ candidate.name }} | SmartRH{% endblock %}
+{% block content %}
+<div class="card w-full max-w-3xl">
+  <h1>{{ candidate.name }}</h1>
+  <p><b>E-mail:</b> {{ candidate.email|default:"Não identificado" }}</p>
+  <p><b>Telefone:</b> {{ candidate.phone|default:"Não identificado" }}</p>
+  <p><b>Experiência:</b> {{ candidate.experience_years }} anos</p>
+  <p><b>Competências:</b> {{ candidate.skills|default:"Não identificadas" }}</p>
+  {% if not candidate.archived %}<a class="btn primary" href="{% url 'candidates:resume_file' pk=candidate.pk %}">Visualizar arquivo</a>{% endif %}
+  <form method="post" style="margin-top:20px" class="space-y-4">
+    {% csrf_token %}
+    <label>Nome<input name="name" value="{{ candidate.name }}"></label>
+    <label>E-mail<input type="email" name="email" value="{{ candidate.email }}"></label>
+    <label>Telefone<input name="phone" value="{{ candidate.phone }}"></label>
+    <label>Competências<input name="skills" value="{{ candidate.skills }}"></label>
+    <label>Etapa<select name="stage"><option value="">Não alterar</option>{% for stage in stages %}<option value="{{ stage.pk }}" {% if candidate.current_stage_id == stage.pk %}selected{% endif %}>{{ stage.name }}</option>{% endfor %}</select></label>
+    <label>Observação<textarea name="observation"></textarea></label>
+    <label class="inline"><input type="checkbox" name="archived" value="1" {% if candidate.archived %}checked{% endif %}> Arquivar candidato</label>
+    <button class="btn primary" type="submit">Salvar alterações</button>
+  </form>
+  {% if user.is_superuser %}
+  <p style="margin-top:16px"><a href="{% url 'candidates:delete' pk=candidate.pk %}" style="color:#be123c">Excluir candidato</a></p>
+  {% endif %}
+  <p style="margin-top:16px;font-size:12px;color:#64748b">Os dados são processados para triagem. Origem: {{ candidate.origin }}. Contato de privacidade: privacidade@exemplo.com.br. Esta tela não substitui revisão jurídica.</p>
+</div>
+{% endblock %}

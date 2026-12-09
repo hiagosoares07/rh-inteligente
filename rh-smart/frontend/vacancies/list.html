@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block content %}<div class="w-full max-w-4xl"><div style="display:flex;justify-content:space-between"><h1>Vagas</h1><a class="btn primary" href="{% url 'vacancies:create' %}">Nova vaga</a></div><div class="card">{% for vacancy in vacancies %}<p><a href="{% url 'vacancies:detail' pk=vacancy.pk %}"><b>{{ vacancy.title }}</b></a> — {{ vacancy.get_status_display }}</p>{% empty %}<p>Nenhuma vaga cadastrada.</p>{% endfor %}</div></div>{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Nova vaga{% endblock %}
+{% block content %}
+<div class="card w-full max-w-md">
+  <h1>Cadastrar vaga</h1>
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    <label>Título<input name="title" required></label>
+    <label>Empresa ou área<input name="company"></label>
+    <label>Descrição<textarea name="description"></textarea></label>
+    <label>Palavras-chave<input name="keywords"></label>
+    <label>Requisitos<textarea name="requirements"></textarea></label>
+    <label>Status<select name="status"><option value="open">Aberta</option><option value="paused">Pausada</option><option value="closed">Encerrada</option></select></label>
+    <button class="btn primary" type="submit">Salvar vaga</button>
+  </form>
+</div>
+{% endblock %}

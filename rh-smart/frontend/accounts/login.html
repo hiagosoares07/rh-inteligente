@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Entrar | SmartRH{% endblock %}
+{% block content %}
+<div class="card w-full max-w-md">
+  <div class="text-center mb-6">
+    <div class="logo">Smart<span>RH</span></div>
+    <h1>Acesso ao Painel de RH</h1>
+  </div>
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    {% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+    <label>E-mail corporativo
+      <input type="email" name="email" required autocomplete="email">
+    </label>
+    <label>Senha
+      <input type="password" name="password" required autocomplete="current-password">
+    </label>
+    <button class="btn primary" type="submit">Entrar no Sistema</button>
+  </form>
+  <div class="links">
+    <a href="{% url 'password_reset' %}">Esqueci minha senha</a>
+    <a href="{% url 'accounts:access_request' %}">Solicitar acesso corporativo</a>
+  </div>
+  <div style="margin-top:16px;text-align:center">
+    <a class="btn" href="{% url 'accounts:google_connect' %}">Entrar com Google Workspace</a>
+  </div>
+</div>
+{% endblock %}

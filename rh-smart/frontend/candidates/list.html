@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Candidatos | SmartRH{% endblock %}
+{% block content %}
+<div class="w-full max-w-5xl">
+  <h1>Candidatos</h1>
+  <form method="get" class="card" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr auto;gap12px">
+    <input name="q" value="{{ query }}" placeholder="Palavra-chave">
+    <select name="vacancy"><option value="">Todas as vagas</option>{% for vacancy in vacancies %}<option value="{{ vacancy.pk }}">{{ vacancy.title }}</option>{% endfor %}</select>
+    <input name="experience" type="number" min="0" placeholder="Experiência mín.">
+    <input name="education" value="{{ request.GET.education }}" placeholder="Formação">
+    <input name="stage" value="{{ request.GET.stage }}" placeholder="ID da etapa">
+    <button class="btn primary" type="submit">Buscar</button>
+  </form>
+  <div class="card" style="margin-top16px">{% for candidate in candidates %}<p><a href="{% url 'candidates:detail' pk=candidate.pk %}"><b>{{ candidate.name }}</b></a> — {{ candidate.email|default:"sem e-mail" }}</p>{% empty %}<p>Resultado vazio.</p>{% endfor %}</div>
+</div>
+{% endblock %}

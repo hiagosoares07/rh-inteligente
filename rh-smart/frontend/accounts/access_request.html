@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Solicitar acesso | SmartRH{% endblock %}
+{% block content %}
+<div class="card w-full max-w-md">
+  <h1>Solicitar acesso ao RH</h1>
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    <label>Nome completo<input name="name" required></label>
+    <label>Cargo<input name="role" required></label>
+    <label>E-mail corporativo<input type="email" name="email" required></label>
+    <button class="btn primary" type="submit">Enviar solicitação</button>
+  </form>
+  <div class="links"><a href="{% url 'accounts:login' %}">Voltar para o login</a></div>
+</div>
+{% endblock %}

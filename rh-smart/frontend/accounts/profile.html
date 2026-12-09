@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Meu perfil | SmartRH{% endblock %}
+{% block content %}
+<div class="card w-full max-w-md">
+  <h1>Meu perfil</h1>
+  <p><b>Nome:</b> {{ user.get_full_name|default:user.username }}</p>
+  <p><b>E-mail:</b> {{ user.email|default:"Não informado" }}</p>
+  <p><b>Grupos:</b> {% for group in user.groups.all %}{{ group.name }}{% if not forloop.last %}, {% endif %}{% empty %}Nenhum{% endfor %}</p>
+  <div style="margin-top:16px"><a class="btn primary" href="{% url 'password_change' %}">Alterar senha</a></div>
+</div>
+{% endblock %}

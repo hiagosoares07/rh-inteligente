@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ vacancy.title }}{% endblock %}
+{% block content %}
+<div class="card w-full max-w-md">
+  <h1>Editar vaga</h1>
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    <label>Título<input name="title" value="{{ vacancy.title }}" required></label>
+    <label>Empresa ou área<input name="company" value="{{ vacancy.company }}"></label>
+    <label>Descrição<textarea name="description">{{ vacancy.description }}</textarea></label>
+    <label>Palavras-chave<input name="keywords" value="{{ vacancy.keywords }}"></label>
+    <label>Requisitos<textarea name="requirements">{{ vacancy.requirements }}</textarea></label>
+    <label>Status<select name="status"><option value="open" {% if vacancy.status == "open" %}selected{% endif %}>Aberta</option><option value="paused" {% if vacancy.status == "paused" %}selected{% endif %}>Pausada</option><option value="closed" {% if vacancy.status == "closed" %}selected{% endif %}>Encerrada</option></select></label>
+    <button class="btn primary" type="submit">Salvar vaga</button>
+  </form>
+</div>
+{% endblock %}
