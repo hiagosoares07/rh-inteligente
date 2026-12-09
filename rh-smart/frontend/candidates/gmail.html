@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Conectar Gmail | SmartRH{% endblock %}
+{% block content %}
+<div class="card w-full max-w-xl">
+  <h1>Conectar Gmail</h1>
+  {% if integration and integration.status == "connected" %}
+    <p><b>Estado:</b> Conectado</p>
+    <p><b>Conta:</b> {{ integration.external_account|default:"Conta Google" }}</p>
+  {% else %}
+    <p><b>Estado:</b> Desconectado</p>
+  {% endif %}
+  <p><b>Última sincronização:</b> {{ integration.last_sync|default:"Nunca" }}</p>
+  <p><b>Importados:</b> {{ integration.imported_count|default:0 }}</p>
+  <p><b>Duplicados ignorados:</b> {{ integration.ignored_count|default:0 }}</p>
+  {% if integration.error_message %}<p><b>Erro:</b> {{ integration.error_message }}</p>{% endif %}
+  <form method="post" action="{% url 'candidates:gmail_filter' %}" style="margin-top:16px">{% csrf_token %}<label>Filtro ou rótulo<input name="filter" value="{{ integration.label_or_filter|default:'' }}" placeholder="has:attachment from:empresa"></label><button class="btn" type="submit">Salvar filtro</button></form>
+  <div style="display:flex;gap12px;margin-top20px">
+    <a class="btn primary" href="{% url 'candidates:gmail_connect' %}">Conectar Gmail</a>
+    <form method="post" action="{% url 'candidates:gmail_import' %}">{% csrf_token %}<button class="btn" type="submit">Importar agora</button></form>
+    <form method="post" action="{% url 'candidates:gmail_disconnect' %}">{% csrf_token %}<button class="btn" type="submit">Desconectar</button></form>
+  </div>
+</div>
+{% endblock %}

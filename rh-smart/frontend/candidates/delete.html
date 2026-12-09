@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Excluir candidato{% endblock %}
+{% block content %}
+<div class="card w-full max-w-md">
+  <h1>Confirmar exclusão</h1>
+  <p>Esta ação excluirá permanentemente {{ candidate.name }} e seu histórico vinculado.</p>
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    <label>Digite DELETE para confirmar<input name="confirm" autocomplete="off" required></label>
+    <button class="btn" style="background:#be123c;color:white" type="submit">Excluir permanentemente</button>
+  </form>
+</div>
+{% endblock %}

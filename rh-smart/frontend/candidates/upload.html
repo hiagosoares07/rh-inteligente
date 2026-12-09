@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Importar currículo{% endblock %}
+{% block content %}
+<div class="card w-full max-w-md">
+  <h1>Importar currículo</h1>
+  <form method="post" enctype="multipart/form-data" class="space-y-4">
+    {% csrf_token %}
+    <label>Arquivo PDF ou DOCX<input type="file" name="resume" accept=".pdf,.docx" required></label>
+    <label>Vaga (opcional)<select name="vacancy"><option value="">Sem vínculo</option>{% for vacancy in vacancies %}<option value="{{ vacancy.pk }}">{{ vacancy.title }}</option>{% endfor %}</select></label>
+    <button class="btn primary" type="submit">Importar</button>
+  </form>
+</div>
+{% endblock %}

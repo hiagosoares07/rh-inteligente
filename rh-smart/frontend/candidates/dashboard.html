@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Painel | SmartRH{% endblock %}
+{% block content %}
+<div class="w-full max-w-5xl">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><h1>Painel de RH</h1><div style="display:flex;gap:8px"><a class="btn" href="{% url 'accounts:profile' %}">Meu perfil</a><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn" type="submit">Sair</button></form></div></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+    <div class="card"><b>{{ candidate_count }}</b><p>Currículos cadastrados</p></div>
+    <div class="card"><b>{{ vacancy_count }}</b><p>Vagas abertas</p></div>
+    <div class="card"><b>0</b><p>Importações Gmail</p></div>
+  </div>
+  <div style="display:flex;gap12px;margin:20px0;flex-wrap:wrap"><a class="btn primary" href="{% url 'candidates:upload' %}">Importar currículo</a><a class="btn" href="{% url 'candidates:list' %}">Buscar candidatos</a><a class="btn" href="{% url 'vacancies:create' %}">Nova vaga</a><a class="btn" href="{% url 'candidates:gmail' %}">Conectar Gmail</a><a class="btn" href="{% url 'candidates:microsoft' %}">Conectar Microsoft</a></div>
+  <div class="card"><h2>Candidatos recentes</h2>{% for candidate in recent_candidates %}<p><a href="{% url 'candidates:detail' pk=candidate.pk %}">{{ candidate.name }}</a></p>{% empty %}<p>Nenhum candidato cadastrado.</p>{% endfor %}</div>
+</div>
+{% endblock %}
